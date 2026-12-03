@@ -4,32 +4,642 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planora</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Planora — Manage Events Beautifully</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #7c3aed;
+            --brand-dark: #5b21b6;
+            --brand-light: #ede9fe;
+            --ink: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar-planora {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-top: 3px solid var(--brand);
+            border-bottom: 1px solid #eef2f7;
+            padding: 0.65rem 0;
+            transition: box-shadow 0.3s ease, padding 0.3s ease;
+            animation: slideDown 0.6s cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-brand img {
+            height: 42px;
+            width: auto;
+        }
+
+        .navbar-nav .nav-link {
+            position: relative;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--muted) !important;
+            padding: 0.55rem 1rem !important;
+            border-radius: 8px;
+            transition: color 0.25s ease, background 0.25s ease;
+        }
+
+        .navbar-nav .nav-link i {
+            margin-right: 6px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--brand) !important;
+            background: var(--brand-light);
+        }
+
+        .navbar-nav .nav-link:hover i {
+            transform: translateY(-2px) scale(1.15);
+            opacity: 1;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 4px;
+            height: 2px;
+            background: var(--brand);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* ================= HERO ================= */
+        .hero-section {
+            position: relative;
+            background:
+                radial-gradient(1200px 500px at 85% -10%, #ede9fe 0%, transparent 60%),
+                radial-gradient(900px 400px at -10% 110%, #fae8ff 0%, transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, #faf9ff 100%);
+            padding: 6rem 0 5rem;
+            overflow: hidden;
+        }
+
+        .hero-section::before,
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.55;
+            z-index: 0;
+            animation: float 9s ease-in-out infinite;
+        }
+
+        .hero-section::before {
+            width: 380px;
+            height: 380px;
+            background: #c4b5fd;
+            top: -120px;
+            right: -60px;
+        }
+
+        .hero-section::after {
+            width: 320px;
+            height: 320px;
+            background: #f0abfc;
+            bottom: -140px;
+            left: -60px;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px);
+            }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e9e2ff;
+            color: var(--brand-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+            margin-bottom: 1.25rem;
+            animation: fadeUp 0.7s 0.15s both;
+        }
+
+        .badge-pill i {
+            color: var(--brand);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.8s 0.25s both;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(90deg, var(--brand) 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: 1.08rem;
+            color: var(--muted);
+            max-width: 600px;
+            line-height: 1.65;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.8s 0.35s both;
+        }
+
+        .hero-search {
+            max-width: 560px;
+            animation: fadeUp 0.8s 0.45s both;
+        }
+
+        .hero-search .input-group {
+            background: #fff;
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 12px 40px -10px rgba(124, 58, 237, 0.25),
+                0 2px 8px rgba(15, 23, 42, 0.04);
+            border: 1px solid #efe9ff;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero-search .input-group:focus-within {
+            box-shadow: 0 16px 46px -10px rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-search .form-control {
+            border: none;
+            background: transparent;
+            padding: 0.75rem 1rem;
+            font-size: 0.98rem;
+            box-shadow: none !important;
+        }
+
+        .hero-search .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-search {
+            background: var(--brand);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 0 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-search:hover {
+            background: var(--brand-dark);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -8px rgba(124, 58, 237, 0.55);
+        }
+
+        .btn-search:active {
+            transform: translateY(0);
+        }
+
+        .suggestions {
+            margin-top: 1.1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            animation: fadeUp 0.8s 0.55s both;
+        }
+
+        .chip {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            color: var(--brand);
+            border-color: #d8ccff;
+            background: var(--brand-light);
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding-top: 0.75rem;
+                margin-top: 0.5rem;
+                border-top: 1px solid #eef2f7;
+            }
+
+            .hero-section {
+                padding: 4rem 0 3.5rem;
+            }
+
+            .hero-inner {
+                text-align: center;
+                margin: 0 auto;
+            }
+
+            .hero-search {
+                margin: 0 auto;
+            }
+
+            .suggestions {
+                justify-content: center;
+            }
+        }
+
+        /* For Feature Event CSS */
+        /* ================= FEATURED EVENTS ================= */
+        .featured-section {
+            padding: 6rem 0 5rem;
+            background: #ffffff;
+            position: relative;
+        }
+
+        /* Section header */
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* Event card */
+        .event-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: #ddd0ff;
+            box-shadow: 0 24px 50px -20px rgba(124, 58, 237, 0.28),
+                0 8px 20px -8px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Media */
+        .event-media {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--brand-light);
+        }
+
+        .event-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .event-card:hover .event-media img {
+            transform: scale(1.07);
+        }
+
+        /* Badges on image */
+        .event-badge,
+        .event-date {
+            position: absolute;
+            top: 14px;
+            display: inline-flex;
+            align-items: left;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+        }
+
+        .event-badge {
+            left: 14px;
+            background: rgba(124, 58, 237, 0.92);
+            color: #fff;
+        }
+
+        .event-badge.badge-alt {
+            background: rgba(236, 72, 153, 0.92);
+        }
+
+        .event-date {
+            right: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ink);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .event-badge i,
+        .event-date i {
+            font-size: 0.75rem;
+        }
+
+        .event-card:hover .event-badge,
+        .event-card:hover .event-date {
+            transform: translateY(-2px);
+        }
+
+        /* Body */
+        .event-body {
+            padding: 1.5rem 1.5rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .event-meta span {
+            display: inline-flex;
+            align-items: left;
+            gap: 5px;
+        }
+
+        .event-meta i {
+            color: var(--brand);
+            font-size: 0.8rem;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+            transition: color 0.25s ease;
+        }
+
+        .event-card:hover .event-title {
+            color: var(--brand);
+        }
+
+        .event-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            flex: 1;
+        }
+
+        /* Footer */
+        .event-footer {
+            display: flex;
+            align-items: left;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .event-price {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .price-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+
+        .price-amount {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* Buttons */
+        .btn-event {
+            display: inline-flex;
+            align-items: left;
+            gap: 8px;
+            background: var(--brand-light);
+            color: var(--brand-dark);
+            border: none;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.25s ease, color 0.25s ease,
+                transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-event i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-event:hover {
+            background: var(--brand);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -8px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-event:hover i {
+            transform: translateX(3px);
+        }
+
+        /* View-all button */
+        .btn-view-all {
+            display: inline-flex;
+            align-items: left;
+            gap: 10px;
+            background: transparent;
+            color: var(--brand);
+            border: 1.5px solid var(--brand);
+            border-radius: 12px;
+            padding: 0.75rem 1.6rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: background 0.25s ease, color 0.25s ease,
+                transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-view-all i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-view-all:hover {
+            background: var(--brand);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -10px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-view-all:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .featured-section {
+                padding: 4.5rem 0 4rem;
+            }
+
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .event-body {
+                padding: 1.25rem;
+            }
+
+            .event-title {
+                font-size: 1.1rem;
+            }
+
+            .event-footer {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .btn-event {
+                flex: 1;
+                justify-content: left;
+            }
+        }
+    </style>
 </head>
-<style>
-    .navbar-bg {
-        background-color: aliceblue;
-    }
-</style>
 
 <body>
+
+    <!-- ============ NAVBAR ============ -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light navbar-bg shadow shadow-lg border-top border-primary">
+        <nav class="navbar navbar-expand-lg navbar-planora">
             <div class="container">
                 <a class="navbar-brand" href="#">
-                    <img src="./images/logo.png" width="123px" alt="">
+                    <img src="./images/logo.png" alt="Planora">
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#asad"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="asad">
+
+                <div class="collapse navbar-collapse" id="mainMenu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a href="#" class="nav-link"><i class="fa fa-home"></i> Home</a>
+                            <a href="#" class="nav-link active"><i class="fa fa-home"></i> Home</a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link"><i class="fa fa-info-circle"></i> About</a>
@@ -41,7 +651,7 @@
                             <a href="#" class="nav-link"><i class="fa fa-cogs"></i> Services</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link"><i class="fa fa-handshake-o"></i> Partner Company</a>
+                            <a href="#" class="nav-link"><i class="fa fa-handshake-o"></i> Partners</a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link"><i class="fa fa-envelope"></i> Contact</a>
@@ -51,9 +661,177 @@
             </div>
         </nav>
     </header>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-inner">
+                <span class="badge-pill">
+                    <i class="fa fa-hand-paper-o"></i> Welcome to Planora
+                </span>
+
+                <h1 class="hero-title">
+                    Plan, discover &amp; host<br>
+                    <span class="gradient-text">unforgettable events.</span>
+                </h1>
+
+                <p class="hero-lead">
+                    From intimate meetups to large-scale conferences — Planora gives you everything
+                    you need to create, promote, and manage events that people love to attend.
+                </p>
+
+                <div class="hero-search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search events, venues, or organizers…"
+                            aria-label="Search events" aria-describedby="searchBtn">
+                        <button class="btn btn-search" type="button" id="searchBtn">
+                            <i class="fa fa-search"></i>
+                            <span class="d-none d-sm-inline">Search</span>
+                        </button>
+                    </div>
+
+                    <div class="suggestions">
+                        <span class="chip">🎵 Music</span>
+                        <span class="chip">💻 Tech Conferences</span>
+                        <span class="chip">🏃 Sports</span>
+                        <span class="chip">🎨 Workshops</span>
+                        <span class="chip">🍽️ Food Festivals</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ FEATURED EVENTS ============ -->
+    <section class="featured-section">
+        <div class="container">
+
+            <!-- Section header -->
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-star"></i> Featured
+                </span>
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="section-lead">
+                    Hand-picked experiences happening soon — grab your spot before they're gone.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Event 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="event-card">
+                        <div class="event-media">
+                            <img src="images/event.png" alt="Ramzan Iftar Party">
+                            <span class="event-badge">
+                                <i class="fa fa-fire"></i> Trending
+                            </span>
+                            <span class="event-date">
+                                <i class="fa fa-calendar"></i> 15 Mar
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa fa-map-marker"></i> Lahore</span>
+                                <span><i class="fa fa-clock-o"></i> 6:00 PM</span>
+                            </div>
+                            <h3 class="event-title">Ramzan Iftar Party</h3>
+                            <p class="event-desc">
+                                Join us for an evening of community, reflection, and a delicious
+                                Iftar spread with friends and family.
+                            </p>
+                            <div class="event-footer">
+                                <div class="event-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price-amount">Free</span>
+                                </div>
+                                <a href="#" class="btn btn-event">
+                                    Book Now <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="event-card">
+                        <div class="event-media">
+                            <img src="images/event.png" alt="Tech Meetup">
+                            <span class="event-badge badge-alt">
+                                <i class="fa fa-bolt"></i> New
+                            </span>
+                            <span class="event-date">
+                                <i class="fa fa-calendar"></i> 22 Mar
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa fa-map-marker"></i> Karachi</span>
+                                <span><i class="fa fa-clock-o"></i> 3:00 PM</span>
+                            </div>
+                            <h3 class="event-title">Tech Innovators Meetup</h3>
+                            <p class="event-desc">
+                                Connect with developers, founders, and designers building the next
+                                generation of products.
+                            </p>
+                            <div class="event-footer">
+                                <div class="event-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price-amount">$25</span>
+                                </div>
+                                <a href="#" class="btn btn-event">
+                                    Book Now <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="event-card">
+                        <div class="event-media">
+                            <img src="images/event.png" alt="Food Festival">
+                            <span class="event-date">
+                                <i class="fa fa-calendar"></i> 30 Mar
+                            </span>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-meta">
+                                <span><i class="fa fa-map-marker"></i> Islamabad</span>
+                                <span><i class="fa fa-clock-o"></i> 12:00 PM</span>
+                            </div>
+                            <h3 class="event-title">Street Food Festival</h3>
+                            <p class="event-desc">
+                                Taste the city's best street food, live music, and cultural
+                                performances all under one roof.
+                            </p>
+                            <div class="event-footer">
+                                <div class="event-price">
+                                    <span class="price-label">From</span>
+                                    <span class="price-amount">$15</span>
+                                </div>
+                                <a href="#" class="btn btn-event">
+                                    Book Now <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+
+            <!-- View all -->
+            <div class=" mt-5">
+                <a href="#" class="btn btn-view-all">
+                    View All Events <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
