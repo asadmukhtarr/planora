@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partners — Planora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #7c3aed;
+            --brand-dark: #5b21b6;
+            --brand-light: #ede9fe;
+            --ink: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ---------- Shared ---------- */
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e9e2ff;
+            color: var(--brand-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+            margin-bottom: 1.25rem;
+        }
+
+        .badge-pill i {
+            color: var(--brand);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3.5rem;
+        }
+
+        /* ---------- Page Hero ---------- */
+        .page-hero {
+            position: relative;
+            background:
+                radial-gradient(1000px 500px at 85% -10%, #ede9fe 0%, transparent 60%),
+                radial-gradient(800px 400px at -10% 110%, #fae8ff 0%, transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, #faf9ff 100%);
+            padding: 6rem 0 5rem;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page-hero::before,
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.5;
+            animation: float 9s ease-in-out infinite;
+        }
+
+        .page-hero::before {
+            width: 380px;
+            height: 380px;
+            background: #c4b5fd;
+            top: -120px;
+            right: -80px;
+        }
+
+        .page-hero::after {
+            width: 320px;
+            height: 320px;
+            background: #f0abfc;
+            bottom: -140px;
+            left: -80px;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px);
+            }
+        }
+
+        .page-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .page-hero-title {
+            font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.8s 0.2s both;
+        }
+
+        .page-hero-title .gradient-text {
+            background: linear-gradient(90deg, var(--brand) 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-hero-lead {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            animation: fadeUp 0.8s 0.3s both;
+        }
+
+        .page-breadcrumb {
+            justify-content: center;
+            margin: 0;
+            font-size: 0.85rem;
+            animation: fadeUp 0.8s 0.4s both;
+        }
+
+        .page-breadcrumb a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        .page-breadcrumb .breadcrumb-item.active {
+            color: var(--muted);
+        }
+
+        .page-breadcrumb .breadcrumb-item+.breadcrumb-item::before {
+            content: '›';
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- Stats Strip ---------- */
+        .stats-strip {
+            padding: 0 0 3rem;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 50px -25px rgba(124, 58, 237, 0.25),
+                0 4px 12px rgba(15, 23, 42, 0.04);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-block {
+            text-align: center;
+            padding: 0.75rem 0.5rem;
+            border-right: 1px solid #f1f5f9;
+        }
+
+        .stat-block:last-child {
+            border-right: none;
+        }
+
+        .stat-block-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.75rem;
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 1.2rem;
+            transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+        }
+
+        .stat-block:nth-child(2) .stat-block-icon {
+            background: #fce7f3;
+            color: #db2777;
+        }
+
+        .stat-block:nth-child(3) .stat-block-icon {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .stat-block:nth-child(4) .stat-block-icon {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .stat-block:hover .stat-block-icon {
+            transform: translateY(-3px) rotate(-6deg);
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .stat-block-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-block-label {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* ---------- Featured Partners ---------- */
+        .featured-partners-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+
+        .featured-partner-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 22px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .featured-partner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand), #ec4899);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .featured-partner-card:hover {
+            transform: translateY(-8px);
+            border-color: #ddd0ff;
+            box-shadow: 0 28px 60px -22px rgba(124, 58, 237, 0.35);
+        }
+
+        .featured-partner-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .featured-partner-tier {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--brand);
+            background: var(--brand-light);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-partner-tier i {
+            font-size: 0.7rem;
+        }
+
+        .featured-partner-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.25rem;
+            border-radius: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--brand), #a78bfa);
+            color: #fff;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .featured-partner-card:nth-child(2) .featured-partner-logo {
+            background: linear-gradient(135deg, #ec4899, #f9a8d4);
+        }
+
+        .featured-partner-card:nth-child(3) .featured-partner-logo {
+            background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+        }
+
+        .featured-partner-card:hover .featured-partner-logo {
+            transform: scale(1.06) rotate(-3deg);
+            box-shadow: 0 16px 32px -10px rgba(124, 58, 237, 0.45);
+        }
+
+        .featured-partner-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .featured-partner-industry {
+            font-size: 0.82rem;
+            color: var(--brand);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .featured-partner-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-partner-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--brand);
+            text-decoration: none;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+            justify-content: center;
+            transition: color 0.25s ease;
+        }
+
+        .featured-partner-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .featured-partner-card:hover .featured-partner-link i {
+            transform: translateX(4px);
+        }
+
+        /* ---------- Partner Grid ---------- */
+        .partners-grid-section {
+            padding: 5rem 0;
+            background:
+                radial-gradient(700px 400px at 100% 0%, #fdf2f8 0%, transparent 55%),
+                #fafaff;
+        }
+
+        .partner-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.35s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-6px);
+            border-color: #ddd0ff;
+            box-shadow: 0 20px 44px -18px rgba(124, 58, 237, 0.28);
+        }
+
+        .partner-logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1rem;
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            color: var(--brand);
+            font-size: 1.6rem;
+            transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+        }
+
+        .partner-card:hover .partner-logo {
+            transform: scale(1.08) rotate(-4deg);
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .partner-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .partner-category {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Tier headings */
+        .tier-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .tier-heading:first-child {
+            margin-top: 0;
+        }
+
+        .tier-heading-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 1rem;
+        }
+
+        .tier-heading-icon.gold {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .tier-heading-icon.silver {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .tier-heading-icon.bronze {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .tier-heading-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .tier-heading-count {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        /* ---------- Benefits ---------- */
+        .benefits-section {
+            padding: 6rem 0;
+            background: #ffffff;
+        }
+
+        .benefit-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 20px;
+            padding: 2rem 1.6rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            border-color: #ddd0ff;
+            box-shadow: 0 24px 50px -20px rgba(124, 58, 237, 0.3);
+        }
+
+        .benefit-card:hover::before {
+            opacity: 1;
+            transform: translate(-10%, 10%);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            transition: transform 0.4s ease, background 0.35s ease, color 0.35s ease;
+        }
+
+        .benefit-card:nth-child(2) .benefit-icon {
+            background: #fce7f3;
+            color: #db2777;
+        }
+
+        .benefit-card:nth-child(3) .benefit-icon {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .benefit-card:nth-child(4) .benefit-icon {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: translateY(-4px) rotate(-6deg);
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .benefit-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ---------- Testimonials ---------- */
+        .testimonials-section {
+            padding: 6rem 0;
+            background:
+                radial-gradient(700px 400px at 0% 100%, #f5f3ff 0%, transparent 55%),
+                #fafaff;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 20px;
+            padding: 2rem 1.75rem;
+            height: 100%;
+            position: relative;
+            transition: transform 0.35s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            border-color: #ddd0ff;
+            box-shadow: 0 20px 44px -18px rgba(124, 58, 237, 0.28);
+        }
+
+        .testimonial-quote {
+            font-size: 2.5rem;
+            color: var(--brand-light);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--ink);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), #a78bfa);
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+
+        .testimonial-card:nth-child(2) .testimonial-avatar {
+            background: linear-gradient(135deg, #ec4899, #f9a8d4);
+        }
+
+        .testimonial-card:nth-child(3) .testimonial-avatar {
+            background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+        }
+
+        .testimonial-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .testimonial-role {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .testimonial-stars {
+            margin-left: auto;
+            color: #f59e0b;
+            font-size: 0.8rem;
+        }
+
+        /* ---------- CTA ---------- */
+        .cta-partners-section {
+            padding: 0 0 6rem;
+            background: #fafaff;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 50%, #db2777 100%);
+            background-size: 200% 200%;
+            border-radius: 26px;
+            padding: 3.75rem 3.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 34px 70px -28px rgba(124, 58, 237, 0.55);
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -140px;
+            right: 20%;
+        }
+
+        .cta-banner::after {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            bottom: -110px;
+            left: 10%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .cta-title {
+            font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 0.55rem;
+        }
+
+        .cta-desc {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.98rem;
+            margin: 0;
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--brand-dark);
+            border: none;
+            border-radius: 12px;
+            padding: 0.85rem 1.6rem;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-cta-primary:hover {
+            background: #faf7ff;
+            color: var(--brand-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-cta-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 12px;
+            padding: 0.85rem 1.6rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991.98px) {
+            .page-hero {
+                padding: 4.5rem 0 4rem;
+            }
+
+            .stats-strip {
+                margin-top: -2rem;
+            }
+
+            .stats-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-block:nth-child(2) {
+                border-right: none;
+            }
+
+            .stat-block:nth-child(1),
+            .stat-block:nth-child(2) {
+                border-bottom: 1px solid #f1f5f9;
+                padding-bottom: 1.25rem;
+            }
+
+            .stat-block:nth-child(3),
+            .stat-block:nth-child(4) {
+                padding-top: 1.25rem;
+            }
+
+            .featured-partners-section,
+            .partners-grid-section,
+            .benefits-section,
+            .testimonials-section {
+                padding: 4rem 0;
+            }
+
+            .cta-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 2.75rem 2rem;
+            }
+
+            .cta-desc {
+                margin: 0 auto;
+            }
+
+            .cta-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .stats-card {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-block {
+                border-right: none;
+                border-bottom: 1px solid #f1f5f9;
+                padding: 1rem 0;
+            }
+
+            .stat-block:last-child {
+                border-bottom: none;
+            }
+
+            .featured-partner-card {
+                padding: 2rem 1.25rem;
+            }
+
+            .featured-partner-logo {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .partner-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .partner-logo {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-actions .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-inner">
+                <span class="badge-pill">
+                    <i class="fa fa-handshake-o"></i> Our Partners
+                </span>
+                <h1 class="page-hero-title">
+                    Powered by incredible<br>
+                    <span class="gradient-text">partnerships.</span>
+                </h1>
+                <p class="page-hero-lead">
+                    We work with the best companies in the industry to deliver exceptional
+                    event experiences — together.
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb page-breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Partners</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS STRIP ============ -->
+    <section class="stats-strip">
+        <div class="container">
+            <div class="stats-card">
+                <div class="stat-block">
+                    <div class="stat-block-icon"><i class="fa fa-handshake-o"></i></div>
+                    <div class="stat-block-value">120+</div>
+                    <div class="stat-block-label">Active Partners</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-block-icon"><i class="fa fa-globe"></i></div>
+                    <div class="stat-block-value">25+</div>
+                    <div class="stat-block-label">Countries</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-block-icon"><i class="fa fa-calendar-check-o"></i></div>
+                    <div class="stat-block-value">2,500+</div>
+                    <div class="stat-block-label">Events Powered</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-block-icon"><i class="fa fa-star"></i></div>
+                    <div class="stat-block-value">4.9/5</div>
+                    <div class="stat-block-label">Partner Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED PARTNERS ============ -->
+    <section class="featured-partners-section">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-star"></i> Platinum Partners
+                </span>
+                <h2 class="section-title">Our top-tier partners</h2>
+                <p class="section-lead">
+                    Long-term partners who help us push the boundaries of what events can be.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Featured Partner 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="featured-partner-card">
+                        <span class="featured-partner-tier">
+                            <i class="fa fa-diamond"></i> Platinum
+                        </span>
+                        <div class="featured-partner-logo">EX</div>
+                        <h3 class="featured-partner-name">EventXperts</h3>
+                        <p class="featured-partner-industry">Event Logistics</p>
+                        <p class="featured-partner-desc">
+                            Leading provider of end-to-end event logistics and on-site coordination
+                            across 15+ countries.
+                        </p>
+                        <a href="#" class="featured-partner-link">
+                            View Partnership <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Partner 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="featured-partner-card">
+                        <span class="featured-partner-tier">
+                            <i class="fa fa-diamond"></i> Platinum
+                        </span>
+                        <div class="featured-partner-logo">ST</div>
+                        <h3 class="featured-partner-name">StageTech</h3>
+                        <p class="featured-partner-industry">Audio &amp; Visual</p>
+                        <p class="featured-partner-desc">
+                            Premium sound, lighting, and stage production for events of any scale —
+                            from intimate to stadium.
+                        </p>
+                        <a href="#" class="featured-partner-link">
+                            View Partnership <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Partner 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="featured-partner-card">
+                        <span class="featured-partner-tier">
+                            <i class="fa fa-diamond"></i> Platinum
+                        </span>
+                        <div class="featured-partner-logo">CP</div>
+                        <h3 class="featured-partner-name">CaterPro</h3>
+                        <p class="featured-partner-industry">Food &amp; Catering</p>
+                        <p class="featured-partner-desc">
+                            Award-winning catering services with customizable menus for every
+                            event type and dietary need.
+                        </p>
+                        <a href="#" class="featured-partner-link">
+                            View Partnership <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PARTNER GRID ============ -->
+    <section class="partners-grid-section">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-th-large"></i> All Partners
+                </span>
+                <h2 class="section-title">Meet our partner network</h2>
+                <p class="section-lead">
+                    Trusted companies we work with to bring your events to life.
+                </p>
+            </div>
+
+            <!-- Gold Tier -->
+            <div class="tier-heading">
+                <div class="tier-heading-icon gold"><i class="fa fa-trophy"></i></div>
+                <h3 class="tier-heading-title">Gold Partners</h3>
+                <span class="tier-heading-count">6 partners</span>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-camera"></i></div>
+                        <div class="partner-name">LensPro</div>
+                        <div class="partner-category">Photography</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-music"></i></div>
+                        <div class="partner-name">SoundWave</div>
+                        <div class="partner-category">Live Music</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-bus"></i></div>
+                        <div class="partner-name">RideEasy</div>
+                        <div class="partner-category">Transport</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-hotel"></i></div>
+                        <div class="partner-name">StayHub</div>
+                        <div class="partner-category">Accommodation</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-shield"></i></div>
+                        <div class="partner-name">SafeGuard</div>
+                        <div class="partner-category">Security</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-print"></i></div>
+                        <div class="partner-name">PrintWorks</div>
+                        <div class="partner-category">Printing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Silver Tier -->
+            <div class="tier-heading">
+                <div class="tier-heading-icon silver"><i class="fa fa-certificate"></i></div>
+                <h3 class="tier-heading-title">Silver Partners</h3>
+                <span class="tier-heading-count">6 partners</span>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-video-camera"></i></div>
+                        <div class="partner-name">FrameIt</div>
+                        <div class="partner-category">Videography</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-paint-brush"></i></div>
+                        <div class="partner-name">DecorLab</div>
+                        <div class="partner-category">Decor</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-wifi"></i></div>
+                        <div class="partner-name">NetLink</div>
+                        <div class="partner-category">Internet</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-ticket"></i></div>
+                        <div class="partner-name">TicketFlow</div>
+                        <div class="partner-category">Ticketing</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-truck"></i></div>
+                        <div class="partner-name">LogiMove</div>
+                        <div class="partner-category">Logistics</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-heartbeat"></i></div>
+                        <div class="partner-name">MediCare</div>
+                        <div class="partner-category">Medical</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bronze Tier -->
+            <div class="tier-heading">
+                <div class="tier-heading-icon bronze"><i class="fa fa-certificate"></i></div>
+                <h3 class="tier-heading-title">Bronze Partners</h3>
+                <span class="tier-heading-count">6 partners</span>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-coffee"></i></div>
+                        <div class="partner-name">BrewCo</div>
+                        <div class="partner-category">Beverages</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-glass"></i></div>
+                        <div class="partner-name">MixBar</div>
+                        <div class="partner-category">Bar Services</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-gift"></i></div>
+                        <div class="partner-name">GiftBox</div>
+                        <div class="partner-category">Merchandise</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-snowflake-o"></i></div>
+                        <div class="partner-name">CoolAir</div>
+                        <div class="partner-category">HVAC</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-lightbulb-o"></i></div>
+                        <div class="partner-name">BrightIdeas</div>
+                        <div class="partner-category">Lighting</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-card">
+                        <div class="partner-logo"><i class="fa fa-leaf"></i></div>
+                        <div class="partner-name">EcoEvents</div>
+                        <div class="partner-category">Sustainability</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="benefits-section">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-gift"></i> Why Partner With Us
+                </span>
+                <h2 class="section-title">Benefits of partnering with Planora</h2>
+                <p class="section-lead">
+                    Join a growing network of companies shaping the future of events.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa fa-eye"></i></div>
+                        <h3 class="benefit-title">Brand Visibility</h3>
+                        <p class="benefit-desc">
+                            Get featured across our platform, events, and marketing channels to
+                            thousands of organizers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa fa-line-chart"></i></div>
+                        <h3 class="benefit-title">Qualified Leads</h3>
+                        <p class="benefit-desc">
+                            Connect directly with event organizers actively looking for the
+                            services you offer.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa fa-users"></i></div>
+                        <h3 class="benefit-title">Network Access</h3>
+                        <p class="benefit-desc">
+                            Join exclusive partner events, workshops, and networking sessions
+                            with industry leaders.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa fa-rocket"></i></div>
+                        <h3 class="benefit-title">Co-Marketing</h3>
+                        <p class="benefit-desc">
+                            Collaborate on campaigns, case studies, and content that amplifies
+                            both our brands.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials-section">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-quote-left"></i> Partner Stories
+                </span>
+                <h2 class="section-title">What our partners say</h2>
+                <p class="section-lead">
+                    Real feedback from companies we're proud to work with.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            Partnering with Planora has been a game-changer. Their platform gave
+                            us exposure to hundreds of qualified organizers we wouldn't have
+                            reached otherwise.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">SA</div>
+                            <div>
+                                <div class="testimonial-name">Sarah Ahmed</div>
+                                <div class="testimonial-role">CEO, EventXperts</div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            The team at Planora truly understands partnership. Their co-marketing
+                            support and dedication to our success made the collaboration seamless.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">MK</div>
+                            <div>
+                                <div class="testimonial-name">Muhammad Khan</div>
+                                <div class="testimonial-role">Director, StageTech</div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            We've worked with many platforms, but Planora stands out for their
+                            genuine partnership approach. Our revenue grew 40% in the first year.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">AR</div>
+                            <div>
+                                <div class="testimonial-name">Ali Raza</div>
+                                <div class="testimonial-role">Founder, CaterPro</div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-partners-section">
+        <div class="container">
+            <div class="cta-banner">
+                <div class="cta-content">
+                    <h2 class="cta-title">Become a Planora partner</h2>
+                    <p class="cta-desc">
+                        Join our network and grow your business alongside the best in the event
+                        industry.
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <a href="contact.html" class="btn btn-cta-primary">
+                        <i class="fa fa-handshake-o"></i> Apply to Partner
+                    </a>
+                    <a href="contact.html" class="btn btn-cta-outline">
+                        <i class="fa fa-envelope"></i> Contact Partnership Team
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

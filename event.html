@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planora Summit 2026 — Planora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #7c3aed;
+            --brand-dark: #5b21b6;
+            --brand-light: #ede9fe;
+            --ink: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ---------- Shared ---------- */
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e9e2ff;
+            color: var(--brand-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+            margin-bottom: 1.25rem;
+        }
+
+        .badge-pill i {
+            color: var(--brand);
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3rem;
+        }
+
+        /* ---------- Event Hero ---------- */
+        .event-hero {
+            position: relative;
+            padding: 3rem 0 0;
+            background: #fafaff;
+        }
+
+        .event-hero-banner {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 21 / 9;
+            background: var(--brand-light);
+            box-shadow: 0 30px 70px -30px rgba(124, 58, 237, 0.35);
+        }
+
+        .event-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .event-hero-banner:hover img {
+            transform: scale(1.03);
+        }
+
+        .event-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.65) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem 2.5rem;
+        }
+
+        .event-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            backdrop-filter: blur(8px);
+            margin-bottom: 1rem;
+        }
+
+        .event-hero-badge i {
+            color: var(--brand);
+        }
+
+        .event-hero-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: #fff;
+            margin: 0;
+            max-width: 760px;
+        }
+
+        /* ---------- Main Content ---------- */
+        .event-content-section {
+            padding: 3rem 0 5rem;
+            background: #fafaff;
+        }
+
+        /* Event meta bar */
+        .event-meta-bar {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 20px;
+            padding: 1.5rem 1.75rem;
+            box-shadow: 0 20px 50px -25px rgba(124, 58, 237, 0.2);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.5rem 0;
+            border-right: 1px solid #f1f5f9;
+        }
+
+        .meta-item:last-child {
+            border-right: none;
+        }
+
+        .meta-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .meta-item:hover .meta-icon {
+            transform: translateY(-2px) rotate(-4deg);
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .meta-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .meta-value {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        /* Content card */
+        .content-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 22px;
+            padding: 2.25rem 2rem;
+            margin-bottom: 1.75rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            box-shadow: 0 20px 44px -22px rgba(124, 58, 237, 0.2);
+        }
+
+        .content-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .content-card-title i {
+            color: var(--brand);
+            font-size: 1.1rem;
+        }
+
+        .content-card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlights */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 12px;
+            transition: background 0.25s ease;
+        }
+
+        .highlight-item:hover {
+            background: #faf7ff;
+        }
+
+        .highlight-item i {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-text {
+            font-size: 0.9rem;
+            color: var(--ink);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ---------- Agenda ---------- */
+        .agenda-list {
+            position: relative;
+        }
+
+        .agenda-item {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            transition: transform 0.25s ease;
+        }
+
+        .agenda-item:last-child {
+            border-bottom: none;
+        }
+
+        .agenda-item:hover {
+            transform: translateX(4px);
+        }
+
+        .agenda-time {
+            flex-shrink: 0;
+            width: 90px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand);
+            padding-top: 2px;
+        }
+
+        .agenda-content {
+            flex: 1;
+        }
+
+        .agenda-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .agenda-speaker {
+            font-size: 0.82rem;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .agenda-speaker i {
+            color: var(--brand);
+            font-size: 0.75rem;
+        }
+
+        /* ---------- Speakers ---------- */
+        .speaker-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            height: 100%;
+            transition: transform 0.35s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-6px);
+            border-color: #ddd0ff;
+            box-shadow: 0 20px 44px -18px rgba(124, 58, 237, 0.28);
+        }
+
+        .speaker-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), #a78bfa);
+            letter-spacing: 0.02em;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .speaker-card:nth-child(2) .speaker-avatar {
+            background: linear-gradient(135deg, #ec4899, #f9a8d4);
+        }
+
+        .speaker-card:nth-child(3) .speaker-avatar {
+            background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+        }
+
+        .speaker-card:nth-child(4) .speaker-avatar {
+            background: linear-gradient(135deg, #f59e0b, #fcd34d);
+        }
+
+        .speaker-card:hover .speaker-avatar {
+            transform: scale(1.06);
+            box-shadow: 0 12px 28px -10px rgba(124, 58, 237, 0.45);
+        }
+
+        .speaker-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .speaker-role {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .speaker-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .speaker-social a {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .speaker-social a:hover {
+            background: var(--brand);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Venue ---------- */
+        .venue-map {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            aspect-ratio: 16 / 8;
+            background:
+                radial-gradient(circle at 30% 30%, #ede9fe 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, #fce7f3 0%, transparent 50%),
+                #f8f5ff;
+            border: 1px solid #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image:
+                linear-gradient(rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+            margin-top: 1.5rem;
+        }
+
+        .venue-map-overlay {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #eef2f7;
+            padding: 0.7rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.3);
+        }
+
+        .venue-map-overlay i {
+            color: var(--brand);
+        }
+
+        .venue-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .venue-address i {
+            color: var(--brand);
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        /* ---------- Sidebar ---------- */
+        .booking-card {
+            background: #fff;
+            border: 2px solid var(--brand);
+            border-radius: 22px;
+            padding: 2rem 1.75rem;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 30px 70px -30px rgba(124, 58, 237, 0.4);
+        }
+
+        .booking-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .booking-price-amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .booking-price-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Ticket tiers */
+        .ticket-tier {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 1rem;
+            border: 1.5px solid #eef2f7;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .ticket-tier:hover {
+            border-color: #ddd0ff;
+            background: #faf7ff;
+        }
+
+        .ticket-tier.selected {
+            border-color: var(--brand);
+            background: var(--brand-light);
+        }
+
+        .ticket-tier-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ticket-tier-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .ticket-tier-desc {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+        }
+
+        .ticket-tier-price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+        }
+
+        /* Quantity */
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            margin: 1rem 0;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .quantity-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: #f8fafc;
+            color: var(--ink);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+        }
+
+        .quantity-value {
+            width: 44px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 34px;
+            border-left: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .booking-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .booking-total-label {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .booking-total-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .btn-book {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 0.95rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 28px -10px rgba(124, 58, 237, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .btn-book:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px -10px rgba(124, 58, 237, 0.65);
+        }
+
+        .btn-book i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-book:hover i {
+            transform: translateX(4px);
+        }
+
+        .booking-note {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+            justify-content: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .booking-note i {
+            color: #16a34a;
+        }
+
+        /* Organizer card */
+        .organizer-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .organizer-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .organizer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), #a78bfa);
+            letter-spacing: 0.02em;
+            flex-shrink: 0;
+        }
+
+        .organizer-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .organizer-role {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .organizer-stats {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .organizer-stat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .organizer-stat-value {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .organizer-stat-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Share */
+        .share-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .share-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.6rem;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .share-btn:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Related Events ---------- */
+        .related-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+
+        .related-event-card {
+            background: #fff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(.2, .7, .2, 1),
+                box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .related-event-card:hover {
+            transform: translateY(-6px);
+            border-color: #ddd0ff;
+            box-shadow: 0 20px 44px -18px rgba(124, 58, 237, 0.28);
+        }
+
+        .related-event-media {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--brand-light);
+        }
+
+        .related-event-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .related-event-card:hover .related-event-media img {
+            transform: scale(1.06);
+        }
+
+        .related-event-date {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ink);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .related-event-date i {
+            color: var(--brand);
+            font-size: 0.72rem;
+        }
+
+        .related-event-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .related-event-meta {
+            display: flex;
+            gap: 0.85rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .related-event-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .related-event-meta i {
+            color: var(--brand);
+            font-size: 0.72rem;
+        }
+
+        .related-event-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.85rem;
+            transition: color 0.25s ease;
+        }
+
+        .related-event-card:hover .related-event-title {
+            color: var(--brand);
+        }
+
+        .related-event-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.85rem;
+            border-top: 1px solid #f1f5f9;
+            margin-top: auto;
+        }
+
+        .related-event-price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+        }
+
+        .related-event-price small {
+            font-size: 0.7rem;
+            color: var(--muted);
+            font-weight: 500;
+            display: block;
+        }
+
+        .related-event-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--brand);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .related-event-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .related-event-card:hover .related-event-link i {
+            transform: translateX(3px);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991.98px) {
+            .event-hero {
+                padding: 2rem 0 0;
+            }
+
+            .event-hero-banner {
+                aspect-ratio: 16 / 9;
+                border-radius: 18px;
+            }
+
+            .event-hero-overlay {
+                padding: 1.5rem;
+            }
+
+            .event-meta-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 1.25rem;
+            }
+
+            .meta-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .meta-item:nth-child(1),
+            .meta-item:nth-child(2) {
+                border-bottom: 1px solid #f1f5f9;
+                padding-bottom: 0.9rem;
+            }
+
+            .meta-item:nth-child(3),
+            .meta-item:nth-child(4) {
+                padding-top: 0.9rem;
+            }
+
+            .booking-card {
+                position: static;
+                margin-top: 1.5rem;
+            }
+
+            .content-card {
+                padding: 1.75rem 1.35rem;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .related-section {
+                padding: 4rem 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .event-meta-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .meta-item {
+                border-right: none;
+                border-bottom: 1px solid #f1f5f9;
+                padding: 0.75rem 0;
+            }
+
+            .meta-item:last-child {
+                border-bottom: none;
+            }
+
+            .agenda-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .agenda-time {
+                width: auto;
+            }
+
+            .booking-price-amount {
+                font-size: 1.8rem;
+            }
+
+            .btn-book {
+                font-size: 0.9rem;
+                padding: 0.85rem 1.25rem;
+            }
+
+            .share-row {
+                flex-wrap: wrap;
+            }
+
+            .share-btn {
+                min-width: calc(50% - 0.25rem);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ EVENT HERO ============ -->
+    <section class="event-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb" style="margin-bottom: 1.25rem;">
+                <ol class="breadcrumb" style="font-size: 0.85rem; margin: 0;">
+                    <li class="breadcrumb-item"><a href="index.html"
+                            style="color: var(--brand); text-decoration: none;"><i class="fa fa-home"></i> Home</a></li>
+                    <li class="breadcrumb-item"><a href="events.html"
+                            style="color: var(--brand); text-decoration: none;">Events</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" style="color: var(--muted);">Planora Summit
+                        2026</li>
+                </ol>
+            </nav>
+
+            <div class="event-hero-banner">
+                <img src="images/event.png" alt="Planora Summit 2026">
+                <div class="event-hero-overlay">
+                    <div>
+                        <span class="event-hero-badge">
+                            <i class="fa fa-star"></i> Featured Event
+                        </span>
+                        <h1 class="event-hero-title">Planora Summit 2026</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EVENT CONTENT ============ -->
+    <section class="event-content-section">
+        <div class="container">
+
+            <!-- Meta Bar -->
+            <div class="event-meta-bar">
+                <div class="meta-item">
+                    <div class="meta-icon"><i class="fa fa-calendar"></i></div>
+                    <div>
+                        <div class="meta-label">Date</div>
+                        <div class="meta-value">May 15–16, 2026</div>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"><i class="fa fa-clock-o"></i></div>
+                    <div>
+                        <div class="meta-label">Time</div>
+                        <div class="meta-value">9:00 AM – 6:00 PM</div>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"><i class="fa fa-map-marker"></i></div>
+                    <div>
+                        <div class="meta-label">Location</div>
+                        <div class="meta-value">Expo Centre, Lahore</div>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon"><i class="fa fa-users"></i></div>
+                    <div>
+                        <div class="meta-label">Attendees</div>
+                        <div class="meta-value">2,000+ expected</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Left Column -->
+                <div class="col-lg-8">
+
+                    <!-- About -->
+                    <div class="content-card">
+                        <h2 class="content-card-title">
+                            <i class="fa fa-info-circle"></i> About This Event
+                        </h2>
+                        <p>
+                            Planora Summit 2026 is the biggest gathering of event professionals in
+                            the region. Over two action-packed days, you'll hear from industry
+                            leaders, participate in hands-on workshops, and network with thousands
+                            of organizers, marketers, and innovators.
+                        </p>
+                        <p>
+                            Whether you're running your first event or managing a global portfolio,
+                            you'll leave with practical strategies, new connections, and fresh
+                            inspiration to take your events to the next level.
+                        </p>
+
+                        <div class="highlights-grid">
+                            <div class="highlight-item">
+                                <i class="fa fa-microphone"></i>
+                                <span class="highlight-text">40+ expert speakers from top companies</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa fa-users"></i>
+                                <span class="highlight-text">Network with 2,000+ event professionals</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa fa-coffee"></i>
+                                <span class="highlight-text">Complimentary meals &amp; refreshments</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa fa-certificate"></i>
+                                <span class="highlight-text">Certificate of attendance included</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agenda -->
+                    <div class="content-card">
+                        <h2 class="content-card-title">
+                            <i class="fa fa-list-alt"></i> Event Agenda
+                        </h2>
+                        <div class="agenda-list">
+                            <div class="agenda-item">
+                                <div class="agenda-time">9:00 AM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Registration &amp; Welcome Coffee</div>
+                                    <span class="agenda-speaker"><i class="fa fa-map-marker"></i> Main Lobby</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-time">10:00 AM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Opening Keynote: The Future of Events</div>
+                                    <span class="agenda-speaker"><i class="fa fa-user"></i> Sarah Ahmed · CEO,
+                                        EventXperts</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-time">11:30 AM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Panel: Scaling Events Without Losing Quality</div>
+                                    <span class="agenda-speaker"><i class="fa fa-users"></i> Panel discussion with 4
+                                        industry leaders</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-time">1:00 PM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Lunch &amp; Networking Break</div>
+                                    <span class="agenda-speaker"><i class="fa fa-cutlery"></i> Main Hall</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-time">2:30 PM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Workshop: Mastering Event Marketing</div>
+                                    <span class="agenda-speaker"><i class="fa fa-user"></i> Muhammad Khan · Marketing
+                                        Lead</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <div class="agenda-time">4:00 PM</div>
+                                <div class="agenda-content">
+                                    <div class="agenda-title">Closing Remarks &amp; Awards</div>
+                                    <span class="agenda-speaker"><i class="fa fa-trophy"></i> Main Stage</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speakers -->
+                    <div class="content-card">
+                        <h2 class="content-card-title">
+                            <i class="fa fa-microphone"></i> Featured Speakers
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-lg-3 col-md-6 col-6">
+                                <div class="speaker-card">
+                                    <div class="speaker-avatar">SA</div>
+                                    <div class="speaker-name">Sarah Ahmed</div>
+                                    <div class="speaker-role">CEO, EventXperts</div>
+                                    <div class="speaker-social">
+                                        <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                        <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-6">
+                                <div class="speaker-card">
+                                    <div class="speaker-avatar">MK</div>
+                                    <div class="speaker-name">Muhammad Khan</div>
+                                    <div class="speaker-role">Marketing Lead</div>
+                                    <div class="speaker-social">
+                                        <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                        <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-6">
+                                <div class="speaker-card">
+                                    <div class="speaker-avatar">AR</div>
+                                    <div class="speaker-name">Ali Raza</div>
+                                    <div class="speaker-role">Founder, CaterPro</div>
+                                    <div class="speaker-social">
+                                        <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                        <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-6">
+                                <div class="speaker-card">
+                                    <div class="speaker-avatar">FN</div>
+                                    <div class="speaker-name">Fatima Noor</div>
+                                    <div class="speaker-role">Design Director</div>
+                                    <div class="speaker-social">
+                                        <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                        <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Venue -->
+                    <div class="content-card">
+                        <h2 class="content-card-title">
+                            <i class="fa fa-map-marker"></i> Venue &amp; Location
+                        </h2>
+                        <p>
+                            The event will be held at the prestigious Expo Centre in Lahore —
+                            easily accessible by public transport and with ample parking available.
+                        </p>
+
+                        <div class="venue-map">
+                            <div class="venue-map-overlay">
+                                <i class="fa fa-map-marker"></i>
+                                <span>Expo Centre, Lahore</span>
+                            </div>
+                        </div>
+
+                        <div class="venue-address">
+                            <i class="fa fa-map-marker"></i>
+                            <span>Expo Centre, Johar Town, Lahore, Punjab 54770, Pakistan</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column (Booking Sidebar) -->
+                <div class="col-lg-4">
+                    <div class="booking-card">
+
+                        <div class="booking-price">
+                            <span class="booking-price-amount">$99</span>
+                            <span class="booking-price-label">/ ticket</span>
+                        </div>
+
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 0.85rem;">
+                            Select Ticket Type</div>
+
+                        <div class="ticket-tier selected">
+                            <div class="ticket-tier-info">
+                                <div class="ticket-tier-name">General Admission</div>
+                                <div class="ticket-tier-desc">Full 2-day access</div>
+                            </div>
+                            <div class="ticket-tier-price">$99</div>
+                        </div>
+
+                        <div class="ticket-tier">
+                            <div class="ticket-tier-info">
+                                <div class="ticket-tier-name">VIP Pass</div>
+                                <div class="ticket-tier-desc">Premium seating + lounge</div>
+                            </div>
+                            <div class="ticket-tier-price">$199</div>
+                        </div>
+
+                        <div class="ticket-tier">
+                            <div class="ticket-tier-info">
+                                <div class="ticket-tier-name">Student</div>
+                                <div class="ticket-tier-desc">Valid student ID required</div>
+                            </div>
+                            <div class="ticket-tier-price">$49</div>
+                        </div>
+
+                        <div class="quantity-row">
+                            <span class="quantity-label">Quantity</span>
+                            <div class="quantity-control">
+                                <button class="quantity-btn" type="button">−</button>
+                                <span class="quantity-value">1</span>
+                                <button class="quantity-btn" type="button">+</button>
+                            </div>
+                        </div>
+
+                        <div class="booking-total">
+                            <span class="booking-total-label">Total</span>
+                            <span class="booking-total-value">$99</span>
+                        </div>
+
+                        <a href="#" class="btn-book">
+                            Book Now <i class="fa fa-arrow-right"></i>
+                        </a>
+
+                        <div class="booking-note">
+                            <i class="fa fa-shield"></i>
+                            <span>Secure checkout · Free cancellation up to 7 days</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Organizer -->
+                    <div class="organizer-card">
+                        <div class="organizer-header">
+                            <div class="organizer-avatar">PL</div>
+                            <div>
+                                <div class="organizer-name">Planora Events</div>
+                                <div class="organizer-role">Event Organizer</div>
+                            </div>
+                        </div>
+                        <div class="organizer-stats">
+                            <div class="organizer-stat">
+                                <div class="organizer-stat-value">48</div>
+                                <div class="organizer-stat-label">Events</div>
+                            </div>
+                            <div class="organizer-stat">
+                                <div class="organizer-stat-value">12K</div>
+                                <div class="organizer-stat-label">Attendees</div>
+                            </div>
+                            <div class="organizer-stat">
+                                <div class="organizer-stat-value">4.9</div>
+                                <div class="organizer-stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Share -->
+                    <div class="share-row">
+                        <a href="#" class="share-btn"><i class="fa fa-facebook"></i> Share</a>
+                        <a href="#" class="share-btn"><i class="fa fa-twitter"></i> Tweet</a>
+                        <a href="#" class="share-btn"><i class="fa fa-link"></i> Copy</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ RELATED EVENTS ============ -->
+    <section class="related-section">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="badge-pill">
+                    <i class="fa fa-calendar"></i> More Events
+                </span>
+                <h2 class="section-title">You might also like</h2>
+                <p class="section-lead">
+                    Similar events happening soon — don't miss out.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="related-event-card">
+                        <div class="related-event-media">
+                            <img src="images/event.png" alt="Tech Innovators Meetup">
+                            <span class="related-event-date"><i class="fa fa-calendar"></i> 22 Mar</span>
+                        </div>
+                        <div class="related-event-body">
+                            <div class="related-event-meta">
+                                <span><i class="fa fa-map-marker"></i> Karachi</span>
+                                <span><i class="fa fa-clock-o"></i> 3:00 PM</span>
+                            </div>
+                            <h3 class="related-event-title">Tech Innovators Meetup</h3>
+                            <div class="related-event-footer">
+                                <div class="related-event-price">$25 <small>per ticket</small></div>
+                                <a href="#" class="related-event-link">View <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="related-event-card">
+                        <div class="related-event-media">
+                            <img src="images/event.png" alt="Street Food Festival">
+                            <span class="related-event-date"><i class="fa fa-calendar"></i> 30 Mar</span>
+                        </div>
+                        <div class="related-event-body">
+                            <div class="related-event-meta">
+                                <span><i class="fa fa-map-marker"></i> Islamabad</span>
+                                <span><i class="fa fa-clock-o"></i> 12:00 PM</span>
+                            </div>
+                            <h3 class="related-event-title">Street Food Festival</h3>
+                            <div class="related-event-footer">
+                                <div class="related-event-price">$15 <small>per ticket</small></div>
+                                <a href="#" class="related-event-link">View <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="related-event-card">
+                        <div class="related-event-media">
+                            <img src="images/event.png" alt="Acoustic Night Live">
+                            <span class="related-event-date"><i class="fa fa-calendar"></i> 5 Apr</span>
+                        </div>
+                        <div class="related-event-body">
+                            <div class="related-event-meta">
+                                <span><i class="fa fa-map-marker"></i> Lahore</span>
+                                <span><i class="fa fa-clock-o"></i> 8:00 PM</span>
+                            </div>
+                            <h3 class="related-event-title">Acoustic Night Live</h3>
+                            <div class="related-event-footer">
+                                <div class="related-event-price">$20 <small>per ticket</small></div>
+                                <a href="#" class="related-event-link">View <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
